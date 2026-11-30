@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER // STUDIO — Indian E-Commerce Storefront (INR)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-stone-900 selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-stone-900 text-stone-100 text-xs tracking-wide py-2 px-4 text-center">
+    COMPLIMENTARY EXPRESS DELIVERY ACROSS INDIA ON ORDERS ABOVE ₹4,999 • USE CODE <span class="font-semibold underline">WELCOME20</span> FOR 20% OFF
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="#" onclick="resetFilters()" class="text-lg font-bold tracking-[0.2em] text-stone-900">
+          ATELIER <span class="font-light text-stone-400">//</span> STUDIO
+        </a>
+        <nav id="category-nav" class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+          <!-- Populated by JS -->
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="relative hidden sm:block">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search products..."
+            oninput="handleSearch(this.value)"
+            class="w-48 lg:w-64 pl-9 pr-3 py-1.5 text-sm bg-stone-100 border border-transparent rounded-full focus:bg-white focus:border-stone-300 focus:outline-none transition"
+          />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <!-- Account / Orders Button -->
+        <div id="auth-header-slot"></div>
+
+        <!-- Cart Trigger -->
+        <button onclick="toggleCart(true)" class="relative p-2 text-stone-700 hover:text-stone-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 bg-stone-900 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search & Categories -->
+    <div class="md:hidden border-t border-stone-100 px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="mobile-category-nav">
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="border-b border-stone-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-3">
+          Curated Objects • Made for India
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-light tracking-tight text-stone-900 leading-[1.15]">
+          Functional minimalism for modern workspaces &amp; daily carry.
+        </h1>
+        <p class="mt-4 text-stone-600 text-base max-w-lg leading-relaxed">
+          Precision-crafted electronics, desk essentials, and everyday carry—priced transparently in Indian Rupees with GST invoicing and instant Razorpay / Stripe test checkout.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#catalog" class="px-6 py-3 bg-stone-900 text-white text-sm font-medium rounded-lg hover:bg-stone-800 transition">
+            Explore Collection
+          </a>
+          <button onclick="openOrdersModal()" class="px-5 py-3 border border-stone-300 text-stone-700 text-sm font-medium rounded-lg hover:bg-stone-50 transition">
+            Track Past Orders
+          </button>
+        </div>
+      </div>
+      <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-stone-100 border border-stone-200">
+        <img
+          src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80"
+          alt="Minimalist Workspace"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur px-4 py-3 rounded-xl border border-stone-200 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-stone-500">Featured Set</p>
+            <p class="text-sm font-semibold text-stone-900">Studio Acoustic &amp; Desk Bundle</p>
+          </div>
+          <span class="text-sm font-semibold text-stone-900">Starting ₹2,499</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-xl font-semibold text-stone-900" id="catalog-heading">All Products</h2>
+        <p class="text-sm text-stone-500 mt-0.5" id="product-count">Showing 8 curated items</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label for="sort-select" class="text-xs font-medium text-stone-500 uppercase tracking-wider">Sort by</label>
+        <select
+          id="sort-select"
+          onchange="handleSort(this.value)"
+          class="text-sm bg-white border border-stone-300 rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-stone-900"
+        >
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High (₹)</option>
+          <option value="price-desc">Price: High to Low (₹)</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <p>© 2026 ATELIER // STUDIO INDIA PVT. LTD. • All prices in INR (₹) inclusive of GST invoice support.</p>
+      <div class="flex items-center gap-4">
+        <span>Razorpay UPI / Cards Ready</span>
+        <span>•</span>
+        <span>Stripe India INR Test Mode</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-stone-200 grid md:grid-cols-2 relative">
+      <button onclick="closeQuickView()" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 border border-stone-200 flex items-center justify-center text-stone-600 hover:text-stone-900">✕</button>
+      <div class="bg-stone-100 aspect-square md:aspect-auto">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 flex flex-col justify-between">
+        <div>
+          <span id="qv-category" class="text-xs font-semibold uppercase tracking-widest text-stone-400"></span>
+          <h3 id="qv-title" class="text-xl font-semibold text-stone-900 mt-1"></h3>
+          <div class="flex items-center gap-2 mt-2">
+            <span id="qv-price" class="text-lg font-bold text-stone-900"></span>
+            <span id="qv-rating" class="text-xs text-amber-600 font-medium"></span>
+          </div>
+          <p id="qv-desc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
+
+          <div class="mt-4">
+            <p class="text-xs font-medium text-stone-500 uppercase tracking-wider mb-2">Select Finish</p>
+            <div id="qv-variants" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <ul id="qv-specs" class="mt-4 space-y-1 text-xs text-stone-500 border-t border-stone-100 pt-3"></ul>
+        </div>
+
+        <button id="qv-add-btn" class="mt-6 w-full py-3 bg-stone-900 text-white text-sm font-medium rounded-xl hover:bg-stone-800 transition">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-stone-950/50 backdrop-blur-xs"></div>
+    <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col z-10">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="text-base font-semibold text-stone-900">Shopping Bag (<span id="drawer-count">0</span>)</h3>
+        <button onclick="toggleCart(false)" class="p-1.5 text-stone-400 hover:text-stone-900">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-3 bg-stone-50 border-b border-stone-200">
+        <p id="shipping-msg" class="text-xs text-stone-600 mb-1.5"></p>
+        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+          <div id="shipping-bar" class="h-full bg-stone-900 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Cart Summary & Checkout -->
+      <div id="cart-footer" class="p-5 border-t border-stone-200 bg-stone-50 space-y-4">
+        <!-- Promo Code -->
+        <div class="flex gap-2">
+          <input
+            id="promo-input"
+            type="text"
+            placeholder="Promo code (WELCOME20 or ATELIER10)"
+            class="flex-1 px-3 py-2 text-xs bg-white border border-stone-300 rounded-lg uppercase focus:outline-none focus:border-stone-900"
+          />
+          <button onclick="applyPromo()" class="px-3.5 py-2 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-semibold rounded-lg transition">
+            Apply
+          </button>
+        </div>
+        <p id="promo-status" class="text-xs hidden"></p>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">₹0</span>
+          </div>
+          <div id="discount-row" class="hidden flex justify-between text-emerald-700 font-medium">
+            <span id="discount-label">Discount</span>
+            <span id="summary-discount">-₹0</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Shipping</span>
+            <span id="summary-shipping">₹199</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Estimated GST (18%)</span>
+            <span id="summary-gst">₹0</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-200">
+            <span>Total Payable</span>
+            <span id="summary-total">₹0</span>
+          </div>
+        </div>
+
+        <button onclick="startCheckout()" class="w-full py-3.5 bg-stone-900 text-white text-sm font-semibold rounded-xl hover:bg-stone-800 transition">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-900">✕</button>
+      <h3 class="text-xl font-semibold text-stone-900">Sign in to Atelier India</h3>
+      <p class="text-xs text-stone-500 mt-1">Access saved Indian shipping addresses, GST invoices, and order history.</p>
+
+      <button onclick="demoLogin()" class="mt-4 w-full py-2.5 px-4 bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold rounded-xl hover:bg-amber-100 transition flex items-center justify-center gap-2">
+        ⚡ One-Click Demo Login (Aarav Sharma • Bengaluru)
+      </button>
+
+      <div class="relative my-5 text-center">
+        <span class="bg-white px-2 text-xs text-stone-400 relative z-10">or continue with email</span>
+        <div class="border-t border-stone-200 absolute inset-x-0 top-1/2"></div>
+      </div>
+
+      <form onsubmit="handleCustomLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Full Name</label>
+          <input id="auth-name" type="text" required placeholder="e.g., Priya Nair" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="priya@example.in" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Indian Shipping Address</label>
+          <input id="auth-address" type="text" required placeholder="Flat 402, MG Road, Kochi, Kerala 682016" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900" />
+        </div>
+        <button type="submit" class="w-full py-3 bg-stone-900 text-white text-sm font-medium rounded-xl hover:bg-stone-800 transition">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Gateway Modal (Razorpay & Stripe India INR Test Mode) -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200">
+      <!-- Gateway Tabs -->
+      <div class="bg-stone-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest bg-amber-400 text-stone-950 font-bold px-2 py-0.5 rounded">Test Mode • INR</span>
+          <h3 class="text-base font-semibold mt-1">Complete Secure Payment</h3>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-stone-400">Amount Payable</p>
+          <p id="pay-amount-display" class="text-lg font-bold text-white">₹0</p>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <!-- Switcher -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-stone-100 rounded-xl mb-5">
+          <button id="tab-razorpay" onclick="switchGateway('razorpay')" class="py-2 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-xs transition">
+            Razorpay (UPI / Cards)
+          </button>
+          <button id="tab-stripe" onclick="switchGateway('stripe')" class="py-2 text-xs font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition">
+            Stripe India (INR)
+          </button>
+        </div>
+
+        <!-- Razorpay Panel -->
+        <div id="panel-razorpay" class="space-y-4">
+          <div class="flex gap-2 border-b border-stone-200 pb-3">
+            <button onclick="setRzpMethod('upi')" id="rzp-btn-upi" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white">UPI / QR</button>
+            <button onclick="setRzpMethod('card')" id="rzp-btn-card" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700">Indian Card</button>
+            <button onclick="setRzpMethod('netbanking')" id="rzp-btn-netbanking" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700">Netbanking</button>
+          </div>
+
+          <div id="rzp-upi-box" class="space-y-2">
+            <label class="block text-xs font-medium text-stone-700">Enter Test UPI ID</label>
+            <input id="rzp-upi-input" type="text" value="success@razorpay" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <div class="flex gap-2 text-[11px]">
+              <button type="button" onclick="document.getElementById('rzp-upi-input').value='success@razorpay'" class="text-emerald-700 underline">Use success@razorpay</button>
+              <button type="button" onclick="document.getElementById('rzp-upi-input').value='failure@razorpay'" class="text-rose-600 underline">Use failure@razorpay</button>
+            </div>
+          </div>
+
+          <div id="rzp-card-box" class="hidden space-y-2">
+            <label class="block text-xs font-medium text-stone-700">Test RuPay / Visa / Mastercard</label>
+            <input type="text" value="4111 1111 1111 1111" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="12/29" class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              <input type="text" value="123" class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            </div>
+          </div>
+
+          <div id="rzp-netbanking-box" class="hidden space-y-2">
+            <label class="block text-xs font-medium text-stone-700">Select Indian Bank</label>
+            <select class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>State Bank of India (SBI)</option>
+              <option>Axis Bank</option>
+              <option>Kotak Mahindra Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Stripe India Panel -->
+        <div id="panel-stripe" class="hidden space-y-3">
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" onclick="setStripeCard('4242 4242 4242 4242')" class="px-2 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded">Approve (4242)</button>
+            <button type="button" onclick="setStripeCard('4000 0000 0000 0002')" class="px-2 py-1 bg-rose-50 text-rose-800 border border-rose-200 rounded">Decline (0002)</button>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Card Number (INR International/Domestic)</label>
+            <input id="stripe-card-input" type="text" value="4242 4242 4242 4242" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="08/28" class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <input type="text" value="888" class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          </div>
+        </div>
+
+        <p id="payment-error" class="hidden mt-3 text-xs text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg"></p>
+
+        <div class="mt-6 flex items-center gap-3">
+          <button onclick="closePaymentModal()" class="px-4 py-3 text-xs font-semibold text-stone-600 hover:text-stone-900">Cancel</button>
+          <button id="pay-submit-btn" onclick="processTestPayment()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition">
+            Pay Securely with Razorpay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders & Receipt Modal -->
+  <div id="orders-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-stone-200">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-stone-900">Your Orders &amp; GST Receipts</h3>
+          <p id="orders-user-label" class="text-xs text-stone-500"></p>
+        </div>
+        <button onclick="closeOrdersModal()" class="text-stone-400 hover:text-stone-900">✕</button>
+      </div>
+      <div id="orders-list" class="p-5 overflow-y-auto space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Format strictly in Indian Rupees (INR)
+    const formatINR = (amount) =>
+      new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+      }).format(amount);
+
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Studio ANC Wireless Headphones',
+        category: 'Electronics',
+        price: 24999,
+        rating: 4.9,
+        reviews: 142,
+        variants: ['Matte Obsidian', 'Warm Sand', 'Brushed Silver'],
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+        description: 'Hybrid active noise cancellation with 40-hour battery life, custom 40mm drivers, and memory-foam ear cushions.',
+        specs: ['Bluetooth 5.3 Multipoint', 'USB-C Fast Charge (10 min = 5 hrs)', '2-Year India Warranty']
+      },
+      {
+        id: 'p2',
+        name: 'CNC Aluminum Mechanical Keyboard',
+        category: 'Workspace',
+        price: 14499,
+        rating: 4.8,
+        reviews: 98,
+        variants: ['Space Grey', 'E-White'],
+        image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80',
+        description: '75% gasket-mounted mechanical keyboard machined from solid 6063 aluminum with hot-swappable tactile switches.',
+        specs: ['QMK/VIA Programmable', 'PBT Double-Shot Keycaps', 'Mac & Windows Layout']
+      },
+      {
+        id: 'p3',
+        name: 'Architectural Brass Task Lamp',
+        category: 'Workspace',
+        price: 8999,
+        rating: 4.7,
+        reviews: 64,
+        variants: ['Aged Brass', 'Anodized Black'],
+        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+        description: 'Glare-free warm-to-daylight stepless dimming desk lamp with weighted solid metal base.',
+        specs: ['2700K–5600K Color Temp', 'CRI 97+ True Color', '220V Indian Plug Included']
+      },
+      {
+        id: 'p4',
+        name: 'Ballistic Nylon Commuter Backpack',
+        category: 'Apparel',
+        price: 11499,
+        rating: 4.9,
+        reviews: 211,
+        variants: ['Charcoal Black', 'Olive Drab'],
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+        description: 'Weatherproof 22L everyday pack built with 1680D Cordura nylon, YKK AquaGuard zippers, and suspended 16" laptop vault.',
+        specs: ['1680D Ballistic Nylon', 'Luggage Pass-Through Strap', 'Hidden Passport Pocket']
+      },
+      {
+        id: 'p5',
+        name: 'Pour-Over Precision Coffee Kettle',
+        category: 'Lifestyle',
+        price: 6499,
+        rating: 4.8,
+        reviews: 87,
+        variants: ['Matte Black', 'Copper Finish'],
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80',
+        description: '0.9L stainless steel gooseneck kettle with degree-by-degree PID temperature control for specialty Indian single-origin brews.',
+        specs: ['1200W Rapid Boil (230V)', '60-Min Hold Mode', '304 Food-Grade Steel']
+      },
+      {
+        id: 'p6',
+        name: 'MagSafe Walnut & Brass Charging Stand',
+        category: 'Electronics',
+        price: 4999,
+        rating: 4.6,
+        reviews: 53,
+        variants: ['American Walnut', 'Smoked Oak'],
+        image: 'https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=800&q=80',
+        description: 'Weighted 15W Qi2 magnetic wireless dock crafted from sustainably harvested solid hardwood and solid brass.',
+        specs: ['15W Fast Wireless Charge', 'Braided 2m USB-C Cable', 'Anti-Slip Micro-Suction Base']
+      },
+      {
+        id: 'p7',
+        name: 'Merino Wool Everyday Overshirt',
+        category: 'Apparel',
+        price: 7499,
+        rating: 4.7,
+        reviews: 41,
+        variants: ['Slate Navy', 'Espresso'],
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+        description: 'Breathable temperature-regulating merino blend tailored for Bengaluru evenings and air-conditioned studios.',
+        specs: ['Odor-Resistant Merino Blend', 'Corozo Nut Buttons', 'Relaxed Tailored Fit']
+      },
+      {
+        id: 'p8',
+        name: 'Double-Walled Titanium Travel Tumbler',
+        category: 'Lifestyle',
+        price: 3499,
+        rating: 4.9,
+        reviews: 176,
+        variants: ['Raw Titanium', 'Graphite PVD'],
+        image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
+        description: 'Ultralight 450ml vacuum-insulated Grade-1 titanium vessel that preserves zero metallic taste.',
+        specs: ['Keeps Hot 12h / Cold 24h', 'Leakproof Ceramic-Lined Lid', 'Weight: 195g']
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Electronics', 'Workspace', 'Apparel', 'Lifestyle'];
+    const FREE_SHIPPING_THRESHOLD = 4999;
+    const SHIPPING_FEE = 199;
+    const GST_RATE = 0.18;
+
+    // Application State
+    let state = {
+      category: 'All',
+      search: '',
+      sort: 'featured',
+      cart: JSON.parse(localStorage.getItem('atelier_in_cart') || '[]'),
+      promo: null,
+      user: JSON.parse(localStorage.getItem('atelier_in_user') || 'null'),
+      orders: JSON.parse(localStorage.getItem('atelier_in_orders') || '[]'),
+      gateway: 'razorpay',
+      rzpMethod: 'upi'
+    };
+
+    function saveState() {
+      localStorage.setItem('atelier_in_cart', JSON.stringify(state.cart));
+      localStorage.setItem('atelier_in_user', JSON.stringify(state.user));
+      localStorage.setItem('atelier_in_orders', JSON.stringify(state.orders));
+    }
+
+    // Render Categories
+    function renderCategories() {
+      const desktopNav = document.getElementById('category-nav');
+      const mobileNav = document.getElementById('mobile-category-nav');
+
+      desktopNav.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')" class="pb-1 border-b-2 transition ${
+          state.category === cat ? 'border-stone-900 text-stone-900 font-semibold' : 'border-transparent hover:text-stone-900'
+        }">${cat}</button>
+      `).join('');
+
+      mobileNav.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')" class="px-3 py-1 rounded-full text-xs whitespace-nowrap transition ${
+          state.category === cat ? 'bg-stone-900 text-white font-medium' : 'bg-stone-100 text-stone-600'
+        }">${cat}</button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.getElementById('catalog-heading').textContent = cat === 'All' ? 'All Products' : cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.search = val.toLowerCase().trim();
+      renderProducts();
+    }
+
+    function handleSort(val) {
+      state.sort = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.category = 'All';
+      state.search = '';
+      state.sort = 'featured';
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      renderCategories();
+      renderProducts();
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      let filtered = PRODUCTS.filter(p => {
+        const matchCat = state.category === 'All' || p.category === state.category;
+        const matchSearch = !state.search || p.name.toLowerCase().includes(state.search) || p.description.toLowerCase().includes(state.search);
+        return matchCat && matchSearch;
+      });
+
+      if (state.sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (state.sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      if (state.sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('product-count').textContent = `Showing ${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('product-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-16 text-stone-500 text-sm">No products match your current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="group bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between hover:shadow-lg transition duration-300">
+          <div>
+            <div class="relative aspect-square bg-stone-100 overflow-hidden">
+              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <button
+                onclick="openQuickView('${product.id}')"
+                class="absolute bottom-3 left-3 right-3 py-2 bg-white/95 backdrop-blur text-stone-900 text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition shadow-sm"
+              >
+                Quick View
+              </button>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between text-xs text-stone-400">
+                <span>${product.category}</span>
+                <span class="text-amber-600 font-medium">★ ${product.rating} (${product.reviews})</span>
+              </div>
+              <h3 class="mt-1 text-sm font-semibold text-stone-900 line-clamp-1">${product.name}</h3>
+              <p class="mt-1 text-xs text-stone-500 line-clamp-2">${product.description}</p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-stone-100">
+            <span class="text-base font-bold text-stone-900">${formatINR(product.price)}</span>
+            <button
+              onclick="addToCart('${product.id}', '${product.variants[0]}')"
+              class="px-3.5 py-2 bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium rounded-lg transition"
+            >
+              + Add
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Quick View Modal
+    let selectedVariant = '';
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      selectedVariant = p.variants[0];
+
+      document.getElementById('qv-img').src = p.image;
+      document.getElementById('qv-category').textContent = p.category;
+      document.getElementById('qv-title').textContent = p.name;
+      document.getElementById('qv-price').textContent = formatINR(p.price);
+      document.getElementById('qv-rating').textContent = `★ ${p.rating} (${p.reviews} verified reviews)`;
+      document.getElementById('qv-desc').textContent = p.description;
+      document.getElementById('qv-specs').innerHTML = p.specs.map(s => `<li>• ${s}</li>`).join('');
+
+      const renderVariants = () => {
+        document.getElementById('qv-variants').innerHTML = p.variants.map(v => `
+          <button onclick="selectQvVariant('${p.id}', '${v}')" class="px-3 py-1.5 text-xs rounded-lg border transition ${
+            selectedVariant === v ? 'border-stone-900 bg-stone-900 text-white font-medium' : 'border-stone-300 text-stone-700 hover:border-stone-900'
+          }">${v}</button>
+        `).join('');
+      };
+      window.selectQvVariant = (pid, v) => {
+        selectedVariant = v;
+        renderVariants();
+      };
+      renderVariants();
+
+      document.getElementById('qv-add-btn').onclick = () => {
+        addToCart(p.id, selectedVariant);
+        closeQuickView();
+      };
+
+      document.getElementById('quickview-modal').classList.remove('hidden');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickview-modal').classList.add('hidden');
+    }
+
+    // Cart Logic
+    function addToCart(productId, variant) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.productId === productId && item.variant === variant);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          productId,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          variant,
+          qty: 1
+        });
+      }
+      saveState();
+      renderCart();
+      toggleCart(true);
+    }
+
+    function updateQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      renderCart();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const status = document.getElementById('promo-status');
+      status.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+      if (code === 'WELCOME20') {
+        state.promo = { code: 'WELCOME20', pct: 0.20 };
+        status.textContent = 'WELCOME20 applied — 20% off your order!';
+        status.classList.add('text-emerald-700');
+      } else if (code === 'ATELIER10') {
+        state.promo = { code: 'ATELIER10', pct: 0.10 };
+        status.textContent = 'ATELIER10 applied — 10% off your order!';
+        status.classList.add('text-emerald-700');
+      } else {
+        state.promo = null;
+        status.textContent = 'Invalid code. Try WELCOME20 or ATELIER10.';
+        status.classList.add('text-rose-600');
+      }
+      renderCart();
+    }
+
+    function calculateTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = state.promo ? Math.round(subtotal * state.promo.pct) : 0;
+      const discountedSubtotal = subtotal - discount;
+      const shipping = discountedSubtotal === 0 || discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const gst = Math.round(discountedSubtotal * GST_RATE);
+      const total = discountedSubtotal + shipping + gst;
+      return { subtotal, discount, shipping, gst, total };
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      badge.classList.toggle('hidden', totalItems === 0);
+      document.getElementById('drawer-count').textContent = totalItems;
+
+      const itemsContainer = document.getElementById('cart-items');
+      const footer = document.getElementById('cart-footer');
+
+      if (state.cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-16">
+            <p class="text-sm font-medium text-stone-800">Your shopping bag is empty</p>
+            <p class="text-xs text-stone-500 mt-1">Explore our curated objects to add items.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        document.getElementById('shipping-msg').textContent = `Add ${formatINR(FREE_SHIPPING_THRESHOLD)} for complimentary shipping across India.`;
+        document.getElementById('shipping-bar').style.width = '0%';
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      itemsContainer.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-3.5 bg-white border border-stone-200 p-3 rounded-xl">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover bg-stone-100" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2">
+              <h4 class="text-xs font-semibold text-stone-900 truncate">${item.name}</h4>
+              <button onclick="removeCartItem(${idx})" class="text-xs text-stone-400 hover:text-rose-600">✕</button>
+            </div>
+            <p class="text-[11px] text-stone-500 mt-0.5">${item.variant}</p>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center border border-stone-200 rounded-lg">
+                <button onclick="updateQty(${idx}, -1)" class="px-2 py-0.5 text-xs text-stone-600 hover:bg-stone-100">−</button>
+                <span class="px-2 text-xs font-medium">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" class="px-2 py-0.5 text-xs text-stone-600 hover:bg-stone-100">+</button>
+              </div>
+              <span class="text-xs font-bold text-stone-900">${formatINR(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const { subtotal, discount, shipping, gst, total } = calculateTotals();
+      const afterDiscount = subtotal - discount;
+
+      if (afterDiscount >= FREE_SHIPPING_THRESHOLD) {
+        document.getElementById('shipping-msg').innerHTML = `<span class="text-emerald-700 font-semibold">✓ Unlocked complimentary express delivery across India!</span>`;
+        document.getElementById('shipping-bar').style.width = '100%';
+      } else {
+        const diff = FREE_SHIPPING_THRESHOLD - afterDiscount;
+        const pct = Math.min(100, Math.round((afterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
+        document.getElementById('shipping-msg').textContent = `Add ${formatINR(diff)} more for free express shipping across India.`;
+        document.getElementById('shipping-bar').style.width = `${pct}%`;
+      }
+
+      document.getElementById('summary-subtotal').textContent = formatINR(subtotal);
+      const discRow = document.getElementById('discount-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('discount-label').textContent = `Promo (${state.promo.code})`;
+        document.getElementById('summary-discount').textContent = `-${formatINR(discount)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'FREE' : formatINR(shipping);
+      document.getElementById('summary-gst').textContent = formatINR(gst);
+      document.getElementById('summary-total').textContent = formatINR(total);
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
+    }
+
+    // Auth Logic
+    function renderAuthHeader() {
+      const slot = document.getElementById('auth-header-slot');
+      if (state.user) {
+        slot.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button onclick="openOrdersModal()" class="text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 transition">
+              Hi, ${state.user.name.split(' ')[0]} (${state.orders.length})
+            </button>
+            <button onclick="logout()" class="text-xs text-stone-400 hover:text-stone-700">Logout</button>
+          </div>
+        `;
+      } else {
+        slot.innerHTML = `
+          <button onclick="openAuthModal()" class="text-xs font-semibold px-3.5 py-1.5 rounded-full border border-stone-300 hover:border-stone-900 text-stone-800 transition">
+            Sign In
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function demoLogin() {
+      state.user = {
+        name: 'Aarav Sharma',
+        email: 'aarav.sharma@atelier.in',
+        address: '100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038'
+      };
+      if (state.orders.length === 0) {
+        state.orders.push({
+          id: 'ORD-IN-8841',
+          date: '14 Nov 2026',
+          gateway: 'Razorpay UPI (success@razorpay)',
+          items: [{ name: 'Double-Walled Titanium Travel Tumbler', variant: 'Raw Titanium', qty: 1, price: 3499 }],
+          total: 4328,
+          status: 'Delivered'
+        });
+      }
+      saveState();
+      renderAuthHeader();
+      closeAuthModal();
+    }
+
+    function handleCustomLogin(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById('auth-name').value.trim(),
+        email: document.getElementById('auth-email').value.trim(),
+        address: document.getElementById('auth-address').value.trim()
+      };
+      saveState();
+      renderAuthHeader();
+      closeAuthModal();
+    }
+
+    function logout() {
+      state.user = null;
+      saveState();
+      renderAuthHeader();
+    }
+
+    // Checkout & Payment Simulator
+    function startCheckout() {
+      if (!state.user) {
+        toggleCart(false);
+        openAuthModal();
+        return;
+      }
+      const { total } = calculateTotals();
+      document.getElementById('pay-amount-display').textContent = formatINR(total);
+      document.getElementById('payment-error').classList.add('hidden');
+      toggleCart(false);
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function switchGateway(gw) {
+      state.gateway = gw;
+      document.getElementById('panel-razorpay').classList.toggle('hidden', gw !== 'razorpay');
+      document.getElementById('panel-stripe').classList.toggle('hidden', gw !== 'stripe');
+
+      document.getElementById('tab-razorpay').className = gw === 'razorpay'
+        ? 'py-2 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-xs transition'
+        : 'py-2 text-xs font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition';
+
+      document.getElementById('tab-stripe').className = gw === 'stripe'
+        ? 'py-2 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-xs transition'
+        : 'py-2 text-xs font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition';
+
+      const btn = document.getElementById('pay-submit-btn');
+      btn.textContent = gw === 'razorpay' ? 'Pay Securely with Razorpay' : 'Pay Securely with Stripe INR';
+      btn.className = gw === 'razorpay'
+        ? 'flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition'
+        : 'flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition';
+    }
+
+    function setRzpMethod(method) {
+      state.rzpMethod = method;
+      ['upi', 'card', 'netbanking'].forEach(m => {
+        document.getElementById(`rzp-${m}-box`).classList.toggle('hidden', m !== method);
+        document.getElementById(`rzp-btn-${m}`).className = m === method
+          ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white'
+          : 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700';
+      });
+    }
+
+    function setStripeCard(num) {
+      document.getElementById('stripe-card-input').value = num;
+    }
+
+    function processTestPayment() {
+      const errBox = document.getElementById('payment-error');
+      const btn = document.getElementById('pay-submit-btn');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Processing INR Transaction...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = state.gateway === 'razorpay' ? 'Pay Securely with Razorpay' : 'Pay Securely with Stripe INR';
+
+        // Simulated Failure Checks
+        if (state.gateway === 'razorpay' && state.rzpMethod === 'upi') {
+          const upi = document.getElementById('rzp-upi-input').value.trim().toLowerCase();
+          if (upi === 'failure@razorpay' || !upi.includes('@')) {
+            errBox.textContent = 'Razorpay Test Error: UPI collect request declined by bank (failure@razorpay).';
+            errBox.classList.remove('hidden');
+            return;
+          }
+        }
+
+        if (state.gateway === 'stripe') {
+          const card = document.getElementById('stripe-card-input').value.replace(/\s+/g, '');
+          if (card.endsWith('0002')) {
+            errBox.textContent = 'Stripe India Test Error: Your card was declined (insufficient_funds).';
+            errBox.classList.remove('hidden');
+            return;
+          }
+        }
+
+        // Success -> Create Order
+        const { total } = calculateTotals();
+        const newOrder = {
+          id: 'ORD-IN-' + Math.floor(1000 + Math.random() * 9000),
+          date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+          gateway: state.gateway === 'razorpay' ? `Razorpay (${state.rzpMethod.toUpperCase()})` : 'Stripe India (INR)',
+          items: [...state.cart],
+          total,
+          status: 'Confirmed • GST Invoice Ready'
+        };
+
+        state.orders.unshift(newOrder);
+        state.cart = [];
+        state.promo = null;
+        saveState();
+        renderCart();
+        renderAuthHeader();
+        closePaymentModal();
+        openOrdersModal();
+      }, 900);
+    }
+
+    // Orders History Modal
+    function openOrdersModal() {
+      if (!state.user) {
+        openAuthModal();
+        return;
+      }
+      document.getElementById('orders-user-label').textContent = `${state.user.name} • ${state.user.address}`;
+      const list = document.getElementById('orders-list');
+
+      if (state.orders.length === 0) {
+        list.innerHTML = `<p class="text-sm text-stone-500 text-center py-10">No orders placed yet.</p>`;
+      } else {
+        list.innerHTML = state.orders.map(order => `
+          <div class="border border-stone-200 rounded-xl p-4 bg-stone-50 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+              <div>
+                <span class="text-xs font-bold text-stone-900">${order.id}</span>
+                <span class="text-xs text-stone-500 ml-2">${order.date}</span>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${order.status}</span>
+            </div>
+            <div class="space-y-1">
+              ${order.items.map(i => `
+                <div class="flex justify-between text-xs text-stone-700">
+                  <span>${i.qty} × ${i.name} (${i.variant})</span>
+                  <span>${formatINR(i.price * i.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="pt-2 border-t border-stone-200 flex items-center justify-between text-xs">
+              <span class="text-stone-500">Paid via ${order.gateway}</span>
+              <span class="text-sm font-bold text-stone-900">Total Paid: ${formatINR(order.total)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('orders-modal').classList.remove('hidden');
+    }
+
+    function closeOrdersModal() {
+      document.getElementById('orders-modal').classList.add('hidden');
+    }
+
+    // Initialize Storefront
+    renderCategories();
+    renderProducts();
+    renderCart();
+    renderAuthHeader();
+  </script>
+</body>
+</html>
