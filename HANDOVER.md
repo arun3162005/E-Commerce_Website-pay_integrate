@@ -30,6 +30,8 @@ Build a complete Indian INR-only full-stack e-commerce storefront named **ATELIE
 - `atelier-ecommerce/backend/seed.py` — idempotent catalog/promo/demo-user seeding.
 - `atelier-ecommerce/backend/requirements.txt` — pinned runtime dependencies requested by the user.
 - `atelier-ecommerce/backend/.env.example` - UPI merchant configuration plus optional database and Razorpay settings.
+- `Dockerfile` - root-level Render Docker build for the nested FastAPI backend; listens on Render's `PORT`.
+- `.dockerignore` - excludes local credentials, databases, caches, virtual environments, and Git metadata from the Docker build context.
 
 ### Frontend
 
@@ -42,6 +44,9 @@ Build a complete Indian INR-only full-stack e-commerce storefront named **ATELIE
 - `atelier-ecommerce/README.md` - Windows PowerShell setup, MySQL database creation, virtual environment, seeding, server start, UPI configuration, and business rules.
 
 ## Validation already performed
+
+- Render's build error was caused by selecting the Docker runtime when the repository had no root `Dockerfile`. A root Dockerfile has now been added; Render should use repository root as Root Directory and `./Dockerfile` as Dockerfile Path. The image starts Uvicorn on `0.0.0.0:$PORT`.
+- Configure `UPI_ID`, `UPI_PAYEE_NAME`, and a persistent MySQL `DATABASE_URL` in Render. The fallback SQLite database resides inside the container and is not durable across container replacements.
 
 - `python -m compileall -q .` completed successfully for the backend.
 - `atelier-ecommerce/backend/seed.py` was updated with product-specific Unsplash imagery for all 10 existing products and 6 new products (16 total: `Anodized Aluminum Laptop Stand`, `Stoneware Espresso Cup Set`, `GaN 65W Dual-Port Wall Charger`, `Organic Cotton Heavyweight Tee`, `Merino Wool Felt Desk Mat`, and `Polarized Acetate Sunglasses`). Re-running `seed.py` also updates `image_url` on existing rows.

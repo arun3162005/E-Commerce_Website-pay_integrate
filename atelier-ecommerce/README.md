@@ -34,6 +34,12 @@ Sign-in is intentionally cleared at every page load, including refresh. Auth dat
 
 If port 8000 is already occupied by another process, start the backend on 8001 and open http://127.0.0.1:8001. The frontend and API must be served from the same FastAPI process so the backend schema and checkout are in sync.
 
+## Deploy on Render with Docker
+
+This repository now has a root-level `Dockerfile`, which is where Render looks by default when the service runtime is Docker. In Render, create or update a **Web Service**, select **Docker**, leave **Root Directory** empty (repository root), and set **Dockerfile Path** to `./Dockerfile`. Leave the Docker command unset so the image starts Uvicorn using Render's `PORT` environment variable.
+
+Set `UPI_ID` and `UPI_PAYEE_NAME` in the Render environment variables if you want to override the defaults. Configure `DATABASE_URL` to a reachable MySQL database for persistent catalog and order data. Without `DATABASE_URL`, the app uses local SQLite; the container filesystem is ephemeral, so SQLite data should not be treated as durable on Render.
+
 ## Business rules
 
 All displayed and persisted monetary values are integer INR. Discounted subtotal receives 18% GST; Karnataka shipments split GST into 9% CGST + 9% SGST, all other states use 18% IGST. Shipping is free at or above ₹4,999 after discount, otherwise ₹199. Valid promo codes are `WELCOME20` and `ATELIER10`.
