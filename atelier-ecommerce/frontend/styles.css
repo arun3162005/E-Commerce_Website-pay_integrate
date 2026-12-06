@@ -1,0 +1,2 @@
+*{box-sizing:border-box}body{font-family:Inter,ui-sans-serif,system-ui,sans-serif}.grain{background-image:radial-gradient(#a8a29e22 .7px,transparent .7px);background-size:7px 7px}.drawer{transition:transform .3s ease}.modal{transition:opacity .2s ease}.product-card{transition:transform .25s ease,box-shadow .25s ease}.product-card:hover{transform:translateY(-4px);box-shadow:0 18px 45px #29252418}@media print{body>*:not(#invoice-print){display:none!important}#invoice-print{display:block!important;color:#111;background:#fff;padding:30px}#invoice-print button{display:none}}
+
