@@ -46,6 +46,7 @@ Build a complete Indian INR-only full-stack e-commerce storefront named **ATELIE
 ## Validation already performed
 
 - Render's build error was caused by selecting the Docker runtime when the repository had no root `Dockerfile`. A root Dockerfile has now been added; Render should use repository root as Root Directory and `./Dockerfile` as Dockerfile Path. The image starts Uvicorn on `0.0.0.0:$PORT`.
+- The container seeds the catalog, promos, and demo account via idempotent `python seed.py` before starting Uvicorn. This addresses blank catalog/demo-login behavior on a fresh database.
 - Configure `UPI_ID`, `UPI_PAYEE_NAME`, and a persistent MySQL `DATABASE_URL` in Render. The fallback SQLite database resides inside the container and is not durable across container replacements.
 
 - `python -m compileall -q .` completed successfully for the backend.

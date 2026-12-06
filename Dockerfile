@@ -12,4 +12,4 @@ COPY atelier-ecommerce /app/atelier-ecommerce
 WORKDIR /app/atelier-ecommerce/backend
 
 EXPOSE 10000
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "python seed.py && exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}"]

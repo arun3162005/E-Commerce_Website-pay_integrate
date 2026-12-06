@@ -38,6 +38,8 @@ If port 8000 is already occupied by another process, start the backend on 8001 a
 
 This repository now has a root-level `Dockerfile`, which is where Render looks by default when the service runtime is Docker. In Render, create or update a **Web Service**, select **Docker**, leave **Root Directory** empty (repository root), and set **Dockerfile Path** to `./Dockerfile`. Leave the Docker command unset so the image starts Uvicorn using Render's `PORT` environment variable.
 
+The container runs `python seed.py` before starting Uvicorn, so a new database receives the catalog, promo codes, and demo login. Seeding is idempotent and does not replenish existing product stock.
+
 Set `UPI_ID` and `UPI_PAYEE_NAME` in the Render environment variables if you want to override the defaults. Configure `DATABASE_URL` to a reachable MySQL database for persistent catalog and order data. Without `DATABASE_URL`, the app uses local SQLite; the container filesystem is ephemeral, so SQLite data should not be treated as durable on Render.
 
 ## Business rules
